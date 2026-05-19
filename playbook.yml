@@ -1,0 +1,16 @@
+- name: installing nginx
+  hosts: webservers
+  become: true
+
+  tasks:
+
+   - name: installing
+     yum:
+      name: nginx
+      state: present
+
+   - name: starting
+     service:
+      name: nginx
+      state: started
+      enabled: yes
